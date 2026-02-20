@@ -1,4 +1,7 @@
-\documentclass[12pt,a4paper,twoside]{article}
+\NeedsTeXFormat{LaTeX2e}
+\LoadClass[12pt,a4paper,twoside]{article}
+\ProvidesClass{constructions}[2026/02/20 v1.1]
+%\documentclass[12pt,a4paper,twoside]{article}
 
 %%%%%%%%%%%%
 % PACKAGES %
@@ -21,7 +24,6 @@
 	multirow,
 	linguex,
 	amssymb,
-	microtype,
 	stmaryrd,
 	natbib,
 	amsmath,
@@ -31,8 +33,7 @@
 	titling,
 	fontspec,
 	changepage,
-	float,
-    multirow
+	float
 }
 
 % Paper license
@@ -59,7 +60,6 @@
 \usepackage[normalem]{ulem}
 \usepackage{graphicx}
 \usepackage{fancyhdr}
-
 
 
 \setlength{\bibsep}{0.0pt}

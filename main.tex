@@ -25,7 +25,7 @@
 % to keep the present file readable,
 % packages & commands have been relocated
 % to localstuff.tex:
-\input{localstuff}
+\documentclass[]{constructions}
 
 
 % For the **running head**, please enter a 
@@ -70,11 +70,16 @@
 % DOI and Creative Commons license
 \newcolumntype{Y}{>{\raggedleft\arraybackslash}X}
 
-\noindent
-\begin{tabularx}{\textwidth}{XY}
-\multirow{2}{*}{} & \small{\textit{Constructions} \volume \  (\the\year)} \\
-& \small{doi{10.24338/cons-xxx}} \\
-\end{tabularx}
+\begin{flushright}
+\small \textit{Constructions} \\
+\small doi 10.24338/cons-xxx
+\end{flushright}
+
+%\noindent
+%\begin{tabularx}{\textwidth}{XY}
+%\multirow{2}{*}{} & \small{\textit{Constructions} \volume \  (\the\year)} \\
+%& \small{doi{10.24338/cons-xxx}} \\
+%\end{tabularx}
 
 \vspace{30pt}
 \begin{center}
@@ -155,7 +160,7 @@ Inserting figures is easy, while it can be a bit harder to place them where you 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{Figures/Figure2.png}
-    \caption{A sample figure}
+    \caption[Alt text for screen readers: Add alt text here.]{A sample figure}
     \label{fig:my_first_figure}
 \end{figure}
 
@@ -164,7 +169,7 @@ Inserting figures is easy, while it can be a bit harder to place them where you 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{Figures/fathersandsons4.png}
-    \caption{Another sample figure}
+    \caption[Alt text for screen readers: Add alt text here.]{Another sample figure}
     \label{fig:my_second_figure}
 \end{figure}
 
