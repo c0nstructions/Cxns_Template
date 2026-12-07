@@ -1,20 +1,20 @@
-% !TEX TS-program = xelatex
+% !TeX program = lualatex
+% !TeX TXS-program:bibliography = biber
+
 
 % This is the LaTeX template
 % for "Constructions", a very simple
 % modification of the standard 
 % LaTeX article class. The 
 % main.tex file of this template
-% as well as localstuff.tex
+% as well as constructions.cls
 % can be used without attribution
 % under the public domain CC-0 license.
-% The bibliography style unified.bst
-% is used under the LaTeX Project 
-% Public License v1.3c.
+% Bibliography: biblatex-unified (LPPL), processed with Biber.
 
 % Note that the file has to be compiled
-% in XeLaTeX! If you work in Overleaf,
-% XeLaTeX should already be selected 
+% in LuaLaTeX! If you work in Overleaf,
+% Select LuaLaTeX and TeX Live 2025 in Overleaf settings; it may not already be selected 
 % (you can check this by taking a look at
 % Menu > Compiler). Some LaTeX editors
 % will also recognize the correct
@@ -22,10 +22,12 @@
 % the "magic command" at the beginning
 % of this script.
 
-% to keep the present file readable,
+% to keep the present file readable, most
 % packages & commands have been relocated
-% to localstuff.tex:
+% to the constructions document class:
+\DocumentMetadata{lang=en-US,pdfversion=2.0,testphase={phase-III,table}}
 \documentclass[]{constructions}
+\hypersetup{pdftitle={Constructing a paper: The article template for Constructions},pdfauthor={Some Author, Another Author and Yet Another Author}}
 
 
 % For the **running head**, please enter a 
@@ -42,7 +44,7 @@
 \fancyhead[RO, LE]{\thepage}
 
 % Please enter the corresponding author(s) here:
-\newcommand{\correspondingauthor}[1]{Random Author, University of Somewhere, random.author@uni-somewhere.edu}
+\newcommand{\correspondingauthor}{Random Author, University of Somewhere, random.author@uni-somewhere.edu}
 
 
 % if you want to customize the
@@ -105,7 +107,7 @@
 \end{center}
 
 \begin{adjustwidth}{20pt}{20pt}
-\small \noindent This the article template for the journal ``Constructions". Its goal is to make it as easy as possible for authors to typeset their papers in \LaTeX. For users with limited \LaTeX \  experience, we recommend using Overleaf (\url{https://www.overleaf.com}). To start working on your paper in Overleaf, just make a copy of this template and replace the text of this tutorial by the text of your paper.
+\small \noindent This is the article template for the journal ``Constructions". Its goal is to make it as easy as possible for authors to typeset their papers in \LaTeX. For users with limited \LaTeX \  experience, we recommend using Overleaf (\url{https://www.overleaf.com}). To start working on your paper in Overleaf, just make a copy of this template and replace the text of this tutorial by the text of your paper.
 \end{adjustwidth}
 
 
@@ -157,19 +159,21 @@ For linguistic examples, we use the ``linguex" package. The package is relativel
 Inserting figures is easy, while it can be a bit harder to place them where you would like to see them. The \href{https://www.overleaf.com/learn/latex/Inserting_Images}{Overleaf tutorial} provides a good starter. Usually you can just work with the code in this template. Please make sure that you have high-resolution figures (at least 300 dpi). Like the linguistic examples discussed above, you can label figures and then refer to them using \verb!\ref{the_label}! or, if you want to add the word ``Figure" (or ``Table", in the case of tables) automatically, \verb!\autoref{the_label}!.
 
 
+% Supply a meaningful alt description in the includegraphics options.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{Figures/Figure2.png}
-    \caption[Alt text for screen readers: Add alt text here.]{A sample figure}
+    \includegraphics[width=\textwidth,alt={Two line charts compare overspecified items across generations zero to five. Complex conditions rise to about 16 in both datasets; simple conditions rise to about 10 in the full dataset and 8 in the expressive subset. Vertical error bars are shown.}]{Figures/Figure2.png}
+    \caption{A sample figure}
     \label{fig:my_first_figure}
 \end{figure}
 
 \noindent The \href{https://ftp.tu-chemnitz.de/pub/tex/macros/latex/contrib/float/float.pdf}{float package} can be used to customize the position of figures and tables. For example, \autoref{fig:my_first_figure} and \autoref{fig:my_second_figure} are forced to appear at a specific position in the text using the \verb![H]! command. If there is no reason to position a figure or table at a specific point in the text, you can also use a less strict configuration and let \LaTeX \  choose the position automatically. If you use \verb![H]! and start a new paragraph afterwards, please make sure to start the paragraph with the command \verb!\noindent! to avoid indentation.
 
+% Supply a meaningful alt description in the includegraphics options.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{Figures/fathersandsons4.png}
-    \caption[Alt text for screen readers: Add alt text here.]{Another sample figure}
+    \includegraphics[width=0.8\textwidth,alt={Scatterplot of standardized father and son heights with an upward-sloping fitted line. A red square marks the origin and a dashed vertical line marks zero father height.}]{Figures/fathersandsons4.png}
+    \caption{Another sample figure}
     \label{fig:my_second_figure}
 \end{figure}
 
@@ -183,6 +187,8 @@ If you reuse figures from published work, including your own, please make sure t
 Adding tables is, admittedly, one of the more challenging aspects of \LaTeX \ typesetting. Luckily, there are a few resources that help you generate tables, such as \url{https://www.tablesgenerator.com/}. 
 
 \begin{table}[H]
+    % Place TableAlt immediately before tabularx; it is not printed.
+    \TableAlt{Two columns and two rows of illustrative text, without header cells.}
     \sffamily \begin{tabularx}{\textwidth}{ | L | L | }
     \hline
          bla & blubb  \\
@@ -194,11 +200,14 @@ Adding tables is, admittedly, one of the more challenging aspects of \LaTeX \ ty
     \label{tab:my_first_table}
 \end{table}
 
-\noindent We recommend to use the \href{https://ctan.org/search?phrase=tabularx}{tabularx} package, which is a bit more complicated to use than the normal ``tabular" environment, but it gives you more flexibility in customizing the tables, and makes it easier to print it in text width. In the localstuff.tex file, we have defined the column types L (left-aligned), C (centered), and R (right-aligned) so you don't have to use the full commands that tabularx usually requires. In the simplest case, therefore, constructing a table is as easy as in the source code of \autoref{tab:my_first_table}. For more elaborate tables in which some rows and columns are merged, check the source code of \autoref{tab:my_complicated_table}.
+\noindent We recommend to use the \href{https://ctan.org/search?phrase=tabularx}{tabularx} package, which is a bit more complicated to use than the normal ``tabular" environment, but it gives you more flexibility in customizing the tables, and makes it easier to print it in text width. In the constructions.cls file, we have defined the column types L (left-aligned), C (centered), and R (right-aligned) so you don't have to use the full commands that tabularx usually requires. In the simplest case, therefore, constructing a table is as easy as in the source code of \autoref{tab:my_first_table}. For more elaborate tables in which some rows and columns are merged, check the source code of \autoref{tab:my_complicated_table}.
 
 
 \begin{table}[H]
     
+    \TableAlt{Three-column example with a shaded header row and merged cells spanning two and three columns.}
+    % Identify the first row as column headers.
+    \tagpdfsetup{table/header-rows={1}}
     \begin{tabularx}{1\textwidth}{| L | L |R |}
     \hline
          \rowcolor[gray]{.9} Col1 & Col2 & Col3 \\
@@ -212,7 +221,7 @@ Adding tables is, admittedly, one of the more challenging aspects of \LaTeX \ ty
 bla & blabb & 22 \\
 \hline
     \end{tabularx}
-    \caption{A more compilcated table}
+    \caption{A more complicated table}
     \label{tab:my_complicated_table}
 \end{table}
 
@@ -220,19 +229,19 @@ bla & blabb & 22 \\
 
 \section{Special characters}
 
-From 2025 onwards, \textit{Constructions} uses the open font \href{https://software.sil.org/charis/}{Charis SIL} by default, which supports a broad array of Unicode characters. With the \verb!\symbol{...}! command, you can easily add more Unicode characters using a font of your choice, e.g. \verb!{\fontspec{Symbola}\symbol{"1F5A4}}! will be displayed as {\fontspec{Symbola}\symbol{"1F5A4}}. 
+From 2025 onwards, \textit{Constructions} uses the open font \href{https://software.sil.org/charis/}{Charis SIL} by default, which supports a broad array of Unicode characters. With the \verb!\symbol{...}! command, you can easily add more Unicode characters using a font of your choice, e.g. \verb!{\fontspec{DejaVuSans.ttf}\symbol{"2665}}! will be displayed as {\fontspec{DejaVuSans.ttf}\symbol{"2665}}. 
 
 \section{Citations and references}
 
-``Constructions" follows the \href{https://www.linguisticsociety.org/resource/unified-style-sheet}{Unified Style Sheet for Linguistics Journals}. Working with \LaTeX \  and BibTeX, you don't have to do the formatting manually, though. All references you cite should be in the bibliography.bib file in BibTeX format. We strongly recommend using a reference manager like \href{https://www.zotero.org/}{Zotero}. Zotero allows you to copy and paste entries in BibTeX format, thus making it much easier to work with \LaTeX. 
+``Constructions" follows the \href{https://www.linguisticsociety.org/resource/unified-style-sheet}{Unified Style Sheet for Linguistics Journals}. Working with \LaTeX \  and biblatex with Biber, you don't have to do the formatting manually, though. All references you cite should be in the bibliography.bib file in BibTeX format. We strongly recommend using a reference manager like \href{https://www.zotero.org/}{Zotero}. Zotero allows you to copy and paste entries in BibTeX format, thus making it much easier to work with \LaTeX. 
 
 For inserting citations, use \LaTeX's citation syntax:
 
 \begin{itemize}
-    \item Use \verb!\citep{...}! for inserting citations in parantheses, e.g. \citep{Example2}.
+    \item Use \verb!\citep{...}! for inserting citations in parentheses, e.g. \citep{Example2}.
     \item Use \verb!\citet{...}! to insert citations in the format Author/s (Year), as in \citet{Example2}.
-    \item Use \verb!\citeauthor{...}! and \verb!\citeyear{...}! if you just want to cite the author or the year, without parantheses. This can be helpful if you cite something within parantheses (as in this example, see \citeauthor{Example1} \citeyear{Example1}).
-    \item If you want to use a possessive 's in references, you can use the custom command \verb!\citegen{...}! defined in the localstuff.tex file, as in: \citegen{Example1} definition of constructions.
+    \item Use \verb!\citeauthor{...}! and \verb!\citeyear{...}! if you just want to cite the author or the year, without parentheses. This can be helpful if you cite something within parentheses (as in this example, see \citeauthor{Example1} \citeyear{Example1}).
+    \item If you want to use a possessive 's in references, you can use the custom command \verb!\citegen{...}! defined in the constructions.cls file, as in: \citegen{Example1} definition of constructions.
 \end{itemize}
 
 \subsection*{Troubleshooting}
@@ -240,8 +249,8 @@ For inserting citations, use \LaTeX's citation syntax:
 If there are problems with the bibliography, this can have several reasons:
 
 \begin{itemize}
-    \item Some Zotero plugins (like Better BibTeX) change the ``Year" field in the BibTeX entry to ``Date". In this case, you'll have to change all instances of ``Date" to ``Year" in the bibliography file.
-    \item If you want to keep sentence-internal capitals in the citations (e.g. when quoting German titles, such as \citeauthor{Example3} \citeyear{Example3}), make sure that the relevant words are enclosed in curly brackets. If you export the BibTeX entries from Zotero, you usually won't have to worry because it does so automatically.
+    \item Biblatex supports both the year field and the date field (for example, date = {2023-05-01}). Do not rename valid date fields.
+    \item If you want to keep sentence-internal capitals in bibliography titles (e.g. when quoting German titles, such as \citeauthor{Example3} \citeyear{Example3}), make sure that the relevant words are enclosed in curly brackets. If you export the BibTeX entries from Zotero, you usually won't have to worry because it does so automatically.
 \end{itemize}
 
 \section*{Obligatory declarations}
@@ -276,16 +285,16 @@ The data and analysis scripts for the present paper are available at [[ADD LINK]
 \doclicenseIcon \doclicenseText
 \vspace{11pt}
 
-\noindent \textit{Constructions} uses the CC-BY (``By Attribution") license by default, i.e. everyone can copy, share, and build upon your paper, given that they give proper attribution. If you prefer a more restrictive license, you can change it in the localstuff.tex file, e.g. to
+\noindent \textit{Constructions} uses the CC-BY (``By Attribution") license by default, i.e. everyone can copy, share, and build upon your paper, given that they give proper attribution. If you prefer a more restrictive license, you can change it in the constructions.cls file, e.g. to
 \begin{itemize}
     \item CC-BY-SA (``Share alike"), i.e. any derivative work has to use the same or a compatible license;
-    \item CC-BY-SA-ND (``No derivatives"), i.e. the work has to be shared under the same or a compatible license, and derivative works such as translations are excluded.
+    \item CC-BY-ND (``No derivatives"), i.e. sharing adapted versions is not permitted under this license.
 \end{itemize}
 
 \noindent See the \href{https://creativecommons.org/}{Creative Commons website} for more information about the different licenses.
 
-If necessary, please add statements about elements that are exluded from the CC license as described in Section \ref{sec:reusing}.
+If necessary, please add statements about elements that are excluded from the CC license as described in Section \ref{sec:reusing}.
 
-\bibliography{bibliography}
+\printbibliography[title={References}]
 
 \end{document}

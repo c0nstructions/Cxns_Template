@@ -1,21 +1,22 @@
 \NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{constructions}[2026/12/07 v1.4]
 \LoadClass[12pt,a4paper,twoside]{article}
-\ProvidesClass{constructions}[2026/02/20 v1.1]
-%\documentclass[12pt,a4paper,twoside]{article}
+
 
 %%%%%%%%%%%%
 % PACKAGES %
 %%%%%%%%%%%%
 
-\usepackage[T1]{fontenc}
 \usepackage{tabularx, colortbl}
-% \usepackage[english]{babel}
 \usepackage[margin=3cm]{geometry}
-% \usepackage{newtxtext,newtxmath}
 \usepackage{xcolor}
 \definecolor{ochre}{RGB}{204, 119, 34}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=black,filecolor=magenta,urlcolor=ochre]{hyperref}
 
+% suppress compatibility warning between
+% microtype and the LaTeX kernel in Overleaf's TeX Live 2025 installation.
+\usepackage{silence}
+\WarningFilter{latex}{Command \showhyphens}
 \usepackage[final,nopatch=footnote]{microtype}
 
 \usepackage{
@@ -23,9 +24,6 @@
 	multicol,
 	multirow,
 	linguex,
-	amssymb,
-	stmaryrd,
-	natbib,
 	amsmath,
 	booktabs,
 	calculator,
@@ -36,25 +34,35 @@
 	float
 }
 
+% Unicode mathematics for tagged PDF
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+
+% package for citations
+\usepackage{csquotes}
+\usepackage[backend=biber,
+                style=unified,
+                maxcitenames=3,
+                maxbibnames=99, natbib=true]{biblatex}
+\addbibresource{bibliography.bib}
+
 % Paper license
 \usepackage[
+    hyperxmp=false,
     type={CC},
     modifier={by},
     version={4.0},
 ]{doclicense}
 
-% set bibliography style
-\bibliographystyle{unified}
-\setcitestyle{aysep={},notesep={: }}
+% Citation punctuation is supplied by unified.
 
 % heading font:
-\newfontfamily\headingfont[]{IBM Plex Sans}
+\newfontfamily\headingfont[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]{IBMPlexSans}
 
 % main font:
 \usepackage{CharisSIL}
 
 % packages:
-\usepackage[]{titlesec}
 \usepackage[hang]{footmisc}
 \usepackage[nocenter]{qtree}
 \usepackage[normalem]{ulem}
@@ -62,11 +70,11 @@
 \usepackage{fancyhdr}
 
 
-\setlength{\bibsep}{0.0pt}
+\setlength{\bibitemsep}{0pt}
+\setlength{\bibparsep}{0pt}
 
 
 \setlength{\intextsep}{4pt plus 2pt minus 2pt}
-%\setlength{\parindent}{0em}
 \setlength{\parskip}{2pt}
 \setlength{\parindent}{1em}
 \renewcommand{\firstrefdash}{}
@@ -93,10 +101,44 @@
 % set head height
 \setlength{\headheight}{14.49998pt}
 
-\titleformat*{\section}{\large\bfseries\headingfont}
-\titleformat*{\subsection}{\normalsize\bfseries\headingfont}
-\titlespacing*{\section}{0em}{15pt}{10pt}
 
+% Preserve section typography using the standard sectioning interface.
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0em}{-15pt}{10pt}{\normalfont\large\bfseries\headingfont}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0em}{-3.25ex plus -1ex minus -.2ex}{1.5ex plus .2ex}{\normalfont\normalsize\bfseries\headingfont}}
+\makeatother
+
+% Table descriptions: add the public alt key when the native table opens.
+\ExplSyntaxOn
+\tl_new:N \l__cx_table_alt_tl
+\bool_new:N \g__cx_table_alt_used_bool
+\NewDocumentCommand\TableAlt{m}
+  {\tl_set:Nn \l__cx_table_alt_tl {#1}
+   \bool_gset_false:N \g__cx_table_alt_used_bool}
+\cs_new_protected:Npn \cx_table_begin_with_alt:n #1
+  {
+    \tl_if_empty:NTF \l__cx_table_alt_tl
+      {\cx_original_struct_begin:n {#1}}
+      {
+        \bool_if:NTF \g__cx_table_alt_used_bool
+          {\cx_original_struct_begin:n {#1}}
+          {
+            \tl_if_eq:nnTF {#1}{tag=\l__tbl_tabletag_tl}
+              {\cx_original_struct_begin:n {#1,alt=\l__cx_table_alt_tl}
+               \bool_gset_true:N \g__cx_table_alt_used_bool}
+              {\cx_original_struct_begin:n {#1}}
+          }
+      }
+  }
+\AddToHook{begindocument/end}
+  {\cs_gset_eq:NN \cx_original_struct_begin:n \tag_struct_begin:n
+   \cs_gset_eq:NN \tag_struct_begin:n \cx_table_begin_with_alt:n}
+\AddToHook{env/table/end}
+  {\tl_if_empty:NF \l__cx_table_alt_tl
+    {\bool_if:NF \g__cx_table_alt_used_bool
+      {\ClassError{constructions}{Table~ALT~text~not~attached}
+        {The~native~table~tag~was~not~recognized.}}}}
+\ExplSyntaxOff
 % get the volume number:
 \SUBTRACT{\the\year}{2008}{\volume}
 
@@ -120,11 +162,6 @@
 \makeatletter
 \preto{\@verbatim}{\topsep=0pt \partopsep=0pt }
 \makeatother
-
-% enumitem package seems to override this
-% behavior, so we also add
-% (thanks to https://tex.stackexchange.com/questions/43331/control-vertical-space-before-and-after-verbatim-environment)
-\AtBeginEnvironment{verbatim}{\setlist[trivlist]{nolistsep}}
 
 % for citations in genitive
 \newcommand{\citegen}[1]{\citeauthor{#1}'s (\citeyear{#1})}
